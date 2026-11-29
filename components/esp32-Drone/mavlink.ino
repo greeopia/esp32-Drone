@@ -3,7 +3,7 @@
 
 #if WIFI_ENABLED
 
-#include <MAVLink.h>
+#include <c_library_v2/common/mavlink.h>
 #include "util.h"
 #include "board_config.h"
 
@@ -156,7 +156,7 @@ void handleMavlink(const void *_msg) {
 		if (m.target_system && m.target_system != mavlinkSysId) return;
 
 		mavlink_message_t msg;
-		mavlink_msg_mission_count_pack(mavlinkSysId, MAV_COMP_ID_AUTOPILOT1, &msg, 0, 0, 0, MAV_MISSION_TYPE_MISSION, 0);
+		mavlink_msg_mission_count_pack(mavlinkSysId, MAV_COMP_ID_AUTOPILOT1, &msg, 0, 0, 0, MAV_MISSION_TYPE_MISSION);
 		sendMessage(&msg);
 	}
 

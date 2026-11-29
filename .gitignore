@@ -2,3 +2,6 @@ build/*
 docs/*
 .github/*
 .vscode/*
+/managed_components/
+/sdkconfig
+/sdkconfig.old

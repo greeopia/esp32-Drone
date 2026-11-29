@@ -209,9 +209,14 @@ void doCommand(String str, bool echo = false) {
 		TaskStatus_t *systemState = new TaskStatus_t[taskCount];
 		uint32_t totalRunTime;
 		uxTaskGetSystemState(systemState, taskCount, &totalRunTime);
+		const uint32_t runTimeScale = totalRunTime / 100;
 		for (int i = 0; i < taskCount; i++) {
+#if CONFIG_FREERTOS_VTASKLIST_INCLUDE_COREID
 			String core = systemState[i].xCoreID == tskNO_AFFINITY ? "*" : String(systemState[i].xCoreID);
-			int cpuPercentage = systemState[i].ulRunTimeCounter / (totalRunTime / 100);
+#else
+			String core = "*";
+#endif
+			int cpuPercentage = runTimeScale ? systemState[i].ulRunTimeCounter / runTimeScale : 0;
 			print("%-5d%-20s%-7d%-6d%-6s%d\n",systemState[i].xTaskNumber, systemState[i].pcTaskName,
 				systemState[i].usStackHighWaterMark, systemState[i].uxCurrentPriority, core.c_str(), cpuPercentage);
 		}

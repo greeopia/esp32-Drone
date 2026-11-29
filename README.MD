@@ -1,4 +1,18 @@
-ESP32无人机飞控固件  
+# ESP32 无人机飞控固件（ESP-IDF）
+
+本工程将 Arduino 飞控代码作为 ESP-IDF 组件构建，保留原有 `.ino` 业务逻辑，并由 `app_main()` 启动 Arduino `setup()` / `loop()`。
+
+## 构建与烧录
+
+在 ESP-IDF 环境中，从本目录运行：
+
+```bash
+idf.py build
+idf.py -p PORT flash monitor
+```
+
+当前工程目标为经典 ESP32，使用 ESP-IDF 5.4.1、Arduino-ESP32 3.3.13 和 MAVLink 组件。
+
 支持手机网页遥控、琛光RC1开源遥控、CRSF(ELRS)/SBUS协议航模遥控、MAVLINK协议遥控。
 
 # 硬件资料
